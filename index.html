@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 66 - Rutas HTML y JSON</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        button { padding: 8px 14px; margin-right: 8px; cursor: pointer; }
+        pre { background: #111827; color: #e5e7eb; padding: 14px; border-radius: 8px; margin-top: 14px; }
+    </style>
+</head>
+<body>
+    <h1>Ejercicio 66: Enrutamiento HTML vs JSON</h1>
+    <button id="btnHtml">Solicitar ruta / (HTML)</button>
+    <button id="btnJson">Solicitar ruta /api/datos (JSON)</button>
+    <p id="tipo-contenido"></p>
+    <pre id="salida-ruta"></pre>
+
+    <script>
+        const datosUsuarios = {
+            ok: true,
+            usuarios: [
+                { id: 1, nombre: "Ana Torres", rol: "Analista" },
+                { id: 2, nombre: "Lucas Díaz", rol: "Desarrollador" }
+            ]
+        };
+
+        function responderRuta(url) {
+            if (url === "/api/datos") {
+                return {
+                    contentType: "application/json",
+                    cuerpo: JSON.stringify(datosUsuarios, null, 2)
+                };
+            }
+            return {
+                contentType: "text/html",
+                cuerpo: "<h2>Inicio del servidor</h2><p>Bienvenido a la ruta principal /</p>"
+            };
+        }
+
+        const tipoEl = document.getElementById("tipo-contenido");
+        const salidaEl = document.getElementById("salida-ruta");
+
+        document.getElementById("btnHtml").addEventListener("click", () => {
+            const res = responderRuta("/");
+            tipoEl.textContent = `Content-Type: ${res.contentType}`;
+            salidaEl.textContent = res.cuerpo;
+        });
+
+        document.getElementById("btnJson").addEventListener("click", () => {
+            const res = responderRuta("/api/datos");
+            tipoEl.textContent = `Content-Type: ${res.contentType}`;
+            salidaEl.textContent = res.cuerpo;
+        });
+    </script>
+</body>
+</html>
